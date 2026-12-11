@@ -1,19 +1,26 @@
 {
- "generated_at": "2026-12-11T11:20:32+0000",
- "pool": 3437,
- "checked": 3437,
+ "generated_at": "2026-12-11T16:24:30+0000",
+ "pool": 3523,
+ "checked": 3800,
  "status": {
-  "ok": 853,
-  "weak": 1249,
-  "blocked": 122,
-  "dead": 1212,
-  "invalid": 1
+  "ok": 884,
+  "weak": 1352,
+  "blocked": 139,
+  "dead": 1423,
+  "invalid": 2
  },
- "live_exported": 2102,
- "best": 853,
- "latency_p50": 1.63,
- "latency_p90": 4.72,
+ "live_exported": 2053,
+ "best": 812,
+ "latency_p50": 1.51,
+ "latency_p90": 4.69,
  "by_origin": {
+  "aoaostar-guaner": {
+   "ok": 2,
+   "weak": 21,
+   "blocked": 6,
+   "dead": 49,
+   "invalid": 1
+  },
   "jiwangyihao-bilinovel": {
    "dead": 2
   },
@@ -24,10 +31,15 @@
    "dead": 709
   },
   "tickmao-extended": {
-   "ok": 285,
-   "weak": 324,
-   "blocked": 51,
-   "dead": 300
+   "ok": 309,
+   "weak": 405,
+   "blocked": 62,
+   "dead": 460
+  },
+  "tickmao-full": {
+   "ok": 5,
+   "weak": 1,
+   "dead": 2
   },
   "xiu2-official": {
    "weak": 6,
@@ -49,8 +61,8 @@
   }
  },
  "pool_dedup": {
-  "唯一地址": 2237,
-  "唯一地址+名字": 3437
+  "唯一地址": 2325,
+  "唯一地址+名字": 3523
  },
  "delta": {
   "ok": 0,
