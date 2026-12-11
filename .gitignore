@@ -11,3 +11,4 @@ __pycache__/
 .env
 data/health-cache.jsonl.bak
 *.zip
+.gh_token
