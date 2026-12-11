@@ -1,0 +1,99 @@
+name: weekly-shuyuan
+
+# 每周日 07:00（北京）跑一次：拉源 → 测活 → 打 Release → 发邮件
+# GitHub 的 cron 是 UTC：周日 07:00 CST = 周六 23:00 UTC
+
+on:
+  schedule:
+    - cron: "0 23 * * 6"
+  workflow_dispatch:
+    inputs:
+      workers:
+        description: "并发数"
+        default: "24"
+        required: false
+      timeout:
+        description: "单请求超时（秒）"
+        default: "8"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-shuyuan
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+
+    steps:
+      - name: 取仓库
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: 取 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 装 lxml（可选，装了规则命中率高）
+        run: |
+          python -m pip install --quiet --disable-pip-version-check lxml || echo "lxml 装不上，退化到正则/字符串匹配"
+
+      - name: 拉源建池
+        run: |
+          python -c "import lxml" 2>/dev/null && echo "lxml OK" || echo "lxml 缺"
+          python main.py --sources sources.txt --merge-only
+
+      - name: 测活
+        env:
+          WORKERS: ${{ github.event.inputs.workers || '24' }}
+          TIMEOUT: ${{ github.event.inputs.timeout || '8' }}
+        run: |
+          python main.py --workers "$WORKERS" --timeout "$TIMEOUT" --max-age-days 21
+
+      - name: 汇总产物
+        run: |
+          python main.py --merge-only
+          echo "### 本轮结果" >> $GITHUB_STEP_SUMMARY
+          cat out/report.md >> $GITHUB_STEP_SUMMARY
+
+      - name: 打 tag 与 Release
+        id: rel
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v$(date -u +%Y.%m.%d)"
+          echo "tag=$TAG" >> $GITHUB_OUTPUT
+          # 同一天重复跑就覆盖
+          gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$TAG" \
+            out/legado-best.json out/legado-ok.json out/health.json out/report.md out/summary.json \
+            --title "书源周报 $TAG" \
+            --notes-file out/report.md
+
+      - name: 发邮件
+        env:
+          RESEND_KEY: ${{ secrets.RESEND_KEY }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          REPORT_BASE_URL: https://github.com/${{ github.repository }}/releases/latest
+        run: |
+          if [ -z "$MAIL_TO" ]; then echo "没配 MAIL_TO，跳过发信"; exit 0; fi
+          python notify.py || echo "发信失败，不影响仓库产物"
+
+      - name: 回写状态（只提交小文件）
+        run: |
+          git config user.name  "shuyuan-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/health-cache.jsonl out/report.md out/summary.json || true
+          if git diff --cached --quiet; then
+            echo "无变化"
+          else
+            git commit -m "chore: 周更 $(date -u +%F)"
+            git push
+          fi

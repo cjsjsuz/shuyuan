@@ -1,0 +1,13 @@
+# 池是每次现拉的，22MB 不该进 git
+data/pool.json
+data/pool-*.json.bak
+data/*.bak
+# 大产物走 Release 附件，仓库里只留小文件
+out/legado-ok.json
+out/legado-best.json
+out/health.json
+__pycache__/
+*.pyc
+.env
+data/health-cache.jsonl.bak
+*.zip

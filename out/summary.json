@@ -1,0 +1,61 @@
+{
+ "generated_at": "2026-12-11T11:20:32+0000",
+ "pool": 3437,
+ "checked": 3437,
+ "status": {
+  "ok": 853,
+  "weak": 1249,
+  "blocked": 122,
+  "dead": 1212,
+  "invalid": 1
+ },
+ "live_exported": 2102,
+ "best": 853,
+ "latency_p50": 1.63,
+ "latency_p90": 4.72,
+ "by_origin": {
+  "jiwangyihao-bilinovel": {
+   "dead": 2
+  },
+  "shidahuilang-bak": {
+   "ok": 331,
+   "weak": 668,
+   "blocked": 51,
+   "dead": 709
+  },
+  "tickmao-extended": {
+   "ok": 285,
+   "weak": 324,
+   "blocked": 51,
+   "dead": 300
+  },
+  "xiu2-official": {
+   "weak": 6,
+   "blocked": 4,
+   "dead": 7
+  },
+  "yck-novel": {
+   "ok": 14,
+   "weak": 63,
+   "blocked": 11,
+   "dead": 75
+  },
+  "yiove-novel": {
+   "ok": 223,
+   "weak": 188,
+   "blocked": 5,
+   "dead": 119,
+   "invalid": 1
+  }
+ },
+ "pool_dedup": {
+  "唯一地址": 2237,
+  "唯一地址+名字": 3437
+ },
+ "delta": {
+  "ok": 0,
+  "weak": 0,
+  "blocked": 0,
+  "dead": 0
+ }
+}

@@ -1,0 +1,18 @@
+# 书源池清单 —— 每行：名称<TAB>地址[<TAB>备注]
+# 名称只作内部标识，会写进每条书源的 _src 字段
+# 2026-11-15 实测：以下地址在当前网络环境下均可取到（aoaostar 大包偏慢，已降级为选配）
+
+# --- jsDelivr 系（稳、快，主干） ---
+tickmao-extended	https://cdn.jsdelivr.net/gh/tickmao/Novel@master/sources/legado/full-extended.json	1013条
+tickmao-full	https://cdn.jsdelivr.net/gh/tickmao/Novel@master/sources/legado/full.json	308条·只留能读完的
+yiove-novel	https://cdn.jsdelivr.net/gh/liufuyou/read@main/sources/yiove-novel.json	714条·星辰整理
+yck-novel	https://cdn.jsdelivr.net/gh/liufuyou/read@main/sources/yck-novel.json	267条·墨辰整理
+xiu2-official	https://cdn.jsdelivr.net/gh/XIU2/Yuedu@master/shuyuan	22条·精品但慢
+shidahuilang-bak	https://cdn.jsdelivr.net/gh/shidahuilang/shuyuan-bak@main/good.json	2973条·原仓被屏蔽的备份
+jiwangyihao-bilinovel	https://cdn.jsdelivr.net/gh/jiwangyihao/source-j-legado@main/bilinovel.json	2条·轻小说专用
+
+# --- aoaostar 站（包小可取，大包易超时，选配） ---
+aoaostar-xiu2	https://legado.aoaostar.com/sources/71e56d4f.json	22条
+aoaostar-guaner	https://legado.aoaostar.com/sources/e3e5d620.json	86条·女频
+# aoaostar-all	https://legado.aoaostar.com/sources/b778fe6b.json	3907条·15MB，实测常超时
+# aoaostar-pobing	https://legado.aoaostar.com/sources/4dc410d1.json	128条，实测超时
