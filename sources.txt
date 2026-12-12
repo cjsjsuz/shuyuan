@@ -16,3 +16,9 @@ aoaostar-xiu2	https://legado.aoaostar.com/sources/71e56d4f.json	22条
 aoaostar-guaner	https://legado.aoaostar.com/sources/e3e5d620.json	86条·女频
 # aoaostar-all	https://legado.aoaostar.com/sources/b778fe6b.json	3907条·15MB，实测常超时
 # aoaostar-pobing	https://legado.aoaostar.com/sources/4dc410d1.json	128条，实测超时
+
+# --- 2026-12-12 新增（实测可取，条数为下载现场统计） ---
+luanmuc-books	https://cdn.jsdelivr.net/gh/luanmuc/legado-book-sources@main/books.json	1735条·11-19逐条人工点验
+aoaostar-openread	https://cdn.jsdelivr.net/gh/aoaostar/legado@release/sources/3bb7b751.json	2117条·酷安@开源阅读软件
+aoaostar-sanwu	https://cdn.jsdelivr.net/gh/aoaostar/legado@release/sources/2a1f129b.json	1554条·酷安@三舞313
+aoaostar-sdhl	https://cdn.jsdelivr.net/gh/aoaostar/legado@release/sources/e29e19ee.json	939条·shidahuilang镜像

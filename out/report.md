@@ -1,25 +1,27 @@
-# 书源周报 2026-12-11T16:24:30+0000
+# 书源周报 2026-12-12T05:30:11+0000
 
-池内 3523 条，本轮测了 3800 条，导出 **2053** 条可导入。
+池内 7402 条，本轮测了 7654 条，导出 **3942** 条可导入。
 
 | 状态 | 条数 | 占比 |
 |---|---:|---:|
-| ok | 884 | 23.3% |
-| weak | 1352 | 35.6% |
-| blocked | 139 | 3.7% |
-| dead | 1423 | 37.4% |
-| invalid | 2 | 0.1% |
+| ok | 1552 | 20.3% |
+| weak | 2559 | 33.4% |
+| blocked | 290 | 3.8% |
+| dead | 3250 | 42.5% |
+| invalid | 3 | 0.0% |
 
-活源响应：p50 1.51s，p90 4.69s。
-
-与上一轮比：ok 0，weak 0，blocked 0，dead 0
+活源响应：p50 1.56s，p90 4.44s。
 
 ## 各来源存活
 
 | 来源 | 拉到 | ok | weak | dead | 存活率 |
 |---|---:|---:|---:|---:|---:|
 | aoaostar-guaner | 79 | 2 | 21 | 49 | 29% |
+| aoaostar-openread | 1387 | 174 | 437 | 731 | 44% |
+| aoaostar-sanwu | 446 | 48 | 114 | 272 | 36% |
+| aoaostar-sdhl | 403 | 41 | 76 | 279 | 29% |
 | jiwangyihao-bilinovel | 2 | 0 | 0 | 2 | 0% |
+| luanmuc-books | 1618 | 405 | 580 | 545 | 61% |
 | shidahuilang-bak | 1759 | 331 | 668 | 709 | 57% |
 | tickmao-extended | 1236 | 309 | 405 | 460 | 58% |
 | tickmao-full | 8 | 5 | 1 | 2 | 75% |
@@ -50,19 +52,19 @@
 | 17 | 🌐 阅友小说 | 0.14s | 5 |
 | 18 | 阅友小说[yue] | 0.14s | 5 |
 | 19 | 书耽官网 m.shubl.com | 0.14s | 11 |
-| 20 | 神马小说 | 0.15s | 5 |
+| 20 | 阅友小说1 | 0.14s | 5 |
 
 ## 死源原因前 10
 
-- 286 条：连接超时
-- 266 条：HTTP 404
-- 126 条：DNS 解析失败：Name or service not known
-- 87 条：读取超时
-- 75 条：DNS 解析失败：Temporary failure in name resol
-- 61 条：HTTP 403
-- 59 条：[Errno -3] Temporary failure in name res
-- 44 条：连接被拒
-- 37 条：[Errno 104] Connection reset by peer
-- 35 条：DNS 解析失败：No address associated with host
+- 682 条：HTTP 404
+- 565 条：连接超时
+- 242 条：DNS 解析失败：Temporary failure in name resol
+- 241 条：DNS 解析失败：Name or service not known
+- 188 条：读取超时
+- 147 条：[Errno -3] Temporary failure in name res
+- 129 条：HTTP 403
+- 115 条：连接被拒
+- 91 条：[Errno 104] Connection reset by peer
+- 87 条：响应过短 37B
 
-导入件：`out/legado-best.json`（812 条，精品，命中过关键词的）／`out/legado-ok.json`（2053 条，全量活源）。
+导入件：`out/legado-best.json`（1481 条，精品，命中过关键词的）／`out/legado-ok.json`（3942 条，全量活源）。
