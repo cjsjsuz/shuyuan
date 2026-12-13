@@ -65,7 +65,7 @@ def render_url(template: str, key: str = "", page: int = 1,
 
     含其余不可渲染的 `{{ }}` 模板时返回空串（上层据此判 dead，不误判成活）。
     """
-    if not template:
+    if not template or not isinstance(template, str):
         return ""
     out = template
     out = out.replace("{{baseUrl}}", base_url.rstrip("/"))

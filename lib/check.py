@@ -410,7 +410,17 @@ def main():
     done = [0]
 
     def work(src):
-        r = check_source(src, kws, a.timeout, a.skip_t3)
+        try:
+            r = check_source(src, kws, a.timeout, a.skip_t3)
+        except Exception as e:  # 单条书源异常不该拖垮整轮
+            r = {"name": (src.get("bookSourceName") or "").strip(),
+                 "url": (src.get("bookSourceUrl") or "").strip(),
+                 "type": src.get("bookSourceType", 0),
+                 "group": src.get("bookSourceGroup", "") or "",
+                 "origin": src.get("_src", ""),
+                 "status": "weak", "reason": f"检测异常：{type(e).__name__}",
+                 "hit_keyword": "", "count": None, "latency": None,
+                 "checked_at": time.strftime("%Y-%m-%d %H:%M:%S")}
         with lock:
             done[0] += 1
             results.append(r)

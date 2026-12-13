@@ -1,92 +1,22 @@
 {
- "generated_at": "2026-12-12T05:30:11+0000",
- "pool": 7402,
- "checked": 7654,
- "status": {
-  "ok": 1552,
-  "weak": 2559,
-  "blocked": 290,
-  "dead": 3250,
-  "invalid": 3
+ "generated_at": "2026-12-13T12:17:54+0800",
+ "raw_total": 12020,
+ "pool": 7544,
+ "t2": {
+  "checked": 7544,
+  "weak": 5521,
+  "dead": 1897,
+  "blocked": 126
  },
- "live_exported": 3942,
- "best": 1481,
- "latency_p50": 1.56,
- "latency_p90": 4.44,
- "by_origin": {
-  "aoaostar-guaner": {
-   "ok": 2,
-   "weak": 21,
-   "blocked": 6,
-   "dead": 49,
-   "invalid": 1
-  },
-  "aoaostar-openread": {
-   "ok": 174,
-   "weak": 437,
-   "blocked": 45,
-   "dead": 731
-  },
-  "aoaostar-sanwu": {
-   "ok": 48,
-   "weak": 114,
-   "blocked": 12,
-   "dead": 272
-  },
-  "aoaostar-sdhl": {
-   "ok": 41,
-   "weak": 76,
-   "blocked": 7,
-   "dead": 279
-  },
-  "jiwangyihao-bilinovel": {
-   "dead": 2
-  },
-  "luanmuc-books": {
-   "ok": 405,
-   "weak": 580,
-   "blocked": 87,
-   "dead": 545,
-   "invalid": 1
-  },
-  "shidahuilang-bak": {
-   "ok": 331,
-   "weak": 668,
-   "blocked": 51,
-   "dead": 709
-  },
-  "tickmao-extended": {
-   "ok": 309,
-   "weak": 405,
-   "blocked": 62,
-   "dead": 460
-  },
-  "tickmao-full": {
-   "ok": 5,
-   "weak": 1,
-   "dead": 2
-  },
-  "xiu2-official": {
-   "weak": 6,
-   "blocked": 4,
-   "dead": 7
-  },
-  "yck-novel": {
-   "ok": 14,
-   "weak": 63,
-   "blocked": 11,
-   "dead": 75
-  },
-  "yiove-novel": {
-   "ok": 223,
-   "weak": 188,
-   "blocked": 5,
-   "dead": 119,
-   "invalid": 1
-  }
+ "t3": {
+  "checked": 5647,
+  "dead": 1508,
+  "weak": 2588,
+  "blocked": 250,
+  "ok": 1301
  },
- "pool_dedup": {
-  "唯一地址": 4339,
-  "唯一地址+名字": 7402
- }
+ "selected": 200,
+ "domains": 200,
+ "latency_p50": 0.92,
+ "latency_p90": 3.45
 }
